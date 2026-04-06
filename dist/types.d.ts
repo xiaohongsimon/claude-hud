@@ -77,6 +77,16 @@ export interface SessionTokenUsage {
     cacheCreationTokens: number;
     cacheReadTokens: number;
 }
+export interface TokenTrackerData {
+    today: {
+        tokens: number;
+        sessions: number;
+    };
+    cumulative: {
+        tokens: number;
+        since: string;
+    };
+}
 export interface TranscriptData {
     tools: ToolEntry[];
     agents: AgentEntry[];
@@ -96,6 +106,7 @@ export interface RenderContext {
     gitStatus: GitStatus | null;
     usageData: UsageData | null;
     memoryUsage: MemoryInfo | null;
+    tokenTracker: TokenTrackerData | null;
     config: HudConfig;
     extraLabel: string | null;
     outputStyle?: string;

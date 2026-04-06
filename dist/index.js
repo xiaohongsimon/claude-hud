@@ -5,6 +5,7 @@ import { countConfigs } from "./config-reader.js";
 import { getGitStatus } from "./git.js";
 import { loadConfig } from "./config.js";
 import { parseExtraCmdArg, runExtraCmd } from "./extra-cmd.js";
+import { updateTokenTracker } from "./token-ledger.js";
 import { getClaudeCodeVersion } from "./version.js";
 import { getMemoryUsage } from "./memory.js";
 import { setLanguage, t } from "./i18n/index.js";
@@ -62,6 +63,7 @@ export async function main(overrides = {}) {
         const memoryUsage = config.display.showMemoryUsage && config.lineLayout === "expanded"
             ? await deps.getMemoryUsage()
             : null;
+        const tokenTracker = updateTokenTracker(stdin);
         const ctx = {
             stdin,
             transcript,
@@ -73,6 +75,7 @@ export async function main(overrides = {}) {
             gitStatus,
             usageData,
             memoryUsage,
+            tokenTracker,
             config,
             extraLabel,
             outputStyle,

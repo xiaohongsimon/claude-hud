@@ -6,6 +6,7 @@ export const DEFAULT_ELEMENT_ORDER = [
     'project',
     'context',
     'usage',
+    'token-ledger',
     'memory',
     'environment',
     'tools',
@@ -46,6 +47,7 @@ export const DEFAULT_CONFIG = {
         showClaudeCodeVersion: false,
         showMemoryUsage: false,
         showSessionTokens: false,
+        showTokenLedger: true,
         showOutputStyle: false,
         autocompactBuffer: 'enabled',
         usageThreshold: 0,
@@ -255,6 +257,9 @@ export function mergeConfig(userConfig) {
         showSessionTokens: typeof migrated.display?.showSessionTokens === 'boolean'
             ? migrated.display.showSessionTokens
             : DEFAULT_CONFIG.display.showSessionTokens,
+        showTokenLedger: typeof migrated.display?.showTokenLedger === 'boolean'
+            ? migrated.display.showTokenLedger
+            : DEFAULT_CONFIG.display.showTokenLedger,
         showOutputStyle: typeof migrated.display?.showOutputStyle === 'boolean'
             ? migrated.display.showOutputStyle
             : DEFAULT_CONFIG.display.showOutputStyle,

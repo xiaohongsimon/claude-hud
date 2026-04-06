@@ -18,6 +18,10 @@ export type MessageKey =
   | "format.cache"
   | "format.out"
   | "format.tokPerSec"
+  // Token Ledger
+  | "label.tokenLedger"
+  | "label.today"
+  | "label.total"
   // Init
   | "init.initializing"
   | "init.macosNote";

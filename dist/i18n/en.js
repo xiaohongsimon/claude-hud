@@ -8,6 +8,9 @@ export const en = {
     "label.hooks": "hooks",
     "label.estimatedCost": "Est.",
     "label.cost": "Cost",
+    "label.tokenLedger": "Tokens",
+    "label.today": "today",
+    "label.total": "total",
     // Status
     "status.limitReached": "Limit reached",
     "status.allTodosComplete": "All todos complete",

@@ -10,6 +10,9 @@ export const zh: Messages = {
   "label.hooks": "钩子",
   "label.estimatedCost": "估算",
   "label.cost": "费用",
+  "label.tokenLedger": "消耗",
+  "label.today": "今日",
+  "label.total": "累计",
 
   // Status
   "status.limitReached": "已达上限",

@@ -1,2 +1,4 @@
 [Opus] │ my-project
 Context ███░░░░░░░ 29%
+Tokens today 45k (1 sess)
+total 45k since 2026-04-06
