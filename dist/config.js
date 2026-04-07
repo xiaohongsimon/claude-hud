@@ -6,6 +6,7 @@ export const DEFAULT_ELEMENT_ORDER = [
     'project',
     'context',
     'usage',
+    'tokens',
     'environment',
     'tools',
     'agents',
@@ -32,6 +33,7 @@ export const DEFAULT_CONFIG = {
         showDuration: false,
         showSpeed: false,
         showTokenBreakdown: true,
+        showTokens: true,
         showUsage: true,
         usageBarEnabled: true,
         showTools: false,
@@ -199,6 +201,9 @@ export function mergeConfig(userConfig) {
         showTokenBreakdown: typeof migrated.display?.showTokenBreakdown === 'boolean'
             ? migrated.display.showTokenBreakdown
             : DEFAULT_CONFIG.display.showTokenBreakdown,
+        showTokens: typeof migrated.display?.showTokens === 'boolean'
+            ? migrated.display.showTokens
+            : DEFAULT_CONFIG.display.showTokens,
         showUsage: typeof migrated.display?.showUsage === 'boolean'
             ? migrated.display.showUsage
             : DEFAULT_CONFIG.display.showUsage,

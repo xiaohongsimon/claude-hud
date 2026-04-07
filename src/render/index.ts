@@ -10,6 +10,7 @@ import {
   renderProjectLine,
   renderEnvironmentLine,
   renderUsageLine,
+  renderTokensLine,
 } from './lines/index.js';
 import { dim, RESET } from './colors.js';
 
@@ -346,6 +347,8 @@ function renderElementLine(ctx: RenderContext, element: HudElement): string | nu
       return renderUsageLine(ctx);
     case 'environment':
       return renderEnvironmentLine(ctx);
+    case 'tokens':
+      return display?.showTokens === false ? null : renderTokensLine(ctx);
     case 'tools':
       return display?.showTools === false ? null : renderToolsLine(ctx);
     case 'agents':

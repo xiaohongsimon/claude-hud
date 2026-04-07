@@ -7,7 +7,7 @@ export type LineLayoutType = 'compact' | 'expanded';
 
 export type AutocompactBufferMode = 'enabled' | 'disabled';
 export type ContextValueMode = 'percent' | 'tokens' | 'remaining';
-export type HudElement = 'project' | 'context' | 'usage' | 'environment' | 'tools' | 'agents' | 'todos';
+export type HudElement = 'project' | 'context' | 'usage' | 'tokens' | 'environment' | 'tools' | 'agents' | 'todos';
 export type HudColorName =
   | 'red'
   | 'green'
@@ -32,6 +32,7 @@ export const DEFAULT_ELEMENT_ORDER: HudElement[] = [
   'project',
   'context',
   'usage',
+  'tokens',
   'environment',
   'tools',
   'agents',
@@ -60,6 +61,7 @@ export interface HudConfig {
     showDuration: boolean;
     showSpeed: boolean;
     showTokenBreakdown: boolean;
+    showTokens: boolean;
     showUsage: boolean;
     usageBarEnabled: boolean;
     showTools: boolean;
@@ -99,6 +101,7 @@ export const DEFAULT_CONFIG: HudConfig = {
     showDuration: false,
     showSpeed: false,
     showTokenBreakdown: true,
+    showTokens: true,
     showUsage: true,
     usageBarEnabled: true,
     showTools: false,
@@ -286,6 +289,9 @@ export function mergeConfig(userConfig: Partial<HudConfig>): HudConfig {
     showTokenBreakdown: typeof migrated.display?.showTokenBreakdown === 'boolean'
       ? migrated.display.showTokenBreakdown
       : DEFAULT_CONFIG.display.showTokenBreakdown,
+    showTokens: typeof migrated.display?.showTokens === 'boolean'
+      ? migrated.display.showTokens
+      : DEFAULT_CONFIG.display.showTokens,
     showUsage: typeof migrated.display?.showUsage === 'boolean'
       ? migrated.display.showUsage
       : DEFAULT_CONFIG.display.showUsage,

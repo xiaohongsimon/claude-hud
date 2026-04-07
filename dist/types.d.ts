@@ -63,6 +63,20 @@ export interface TranscriptData {
     sessionStart?: Date;
     sessionName?: string;
 }
+export interface TokenTrackerData {
+    today: {
+        input: number;
+        output: number;
+        cache: number;
+        sessions: number;
+    };
+    cumulative: {
+        input: number;
+        output: number;
+        cache: number;
+        since: string;
+    };
+}
 export interface RenderContext {
     stdin: StdinData;
     transcript: TranscriptData;
@@ -73,6 +87,7 @@ export interface RenderContext {
     sessionDuration: string;
     gitStatus: GitStatus | null;
     usageData: UsageData | null;
+    tokenTracker: TokenTrackerData | null;
     config: HudConfig;
     extraLabel: string | null;
 }
